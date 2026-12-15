@@ -83,7 +83,9 @@ jobs:
                               f'<h3>{html.escape(title)}</h3><p>{html.escape(summary)}</p></div></a>')
               added.append(title)
 
-          keep = {k: v for k, v in cards.items() if k not in detailed}
+          # 상세 사례 페이지가 따로 있는 네이버 글 번호 (목록에 두 번 나오지 않게)
+          SKIP = ["224512351341", "224511093438", "224509788606"]
+          keep = {k: v for k, v in cards.items() if k not in detailed and k not in SKIP}
           order = sorted(keep.values(), key=lambda c: re.search(r'data-date="(\d+)"', c).group(1), reverse=True)
           page = head + START + "\n" + "\n".join(order) + ("\n" if order else "") + END + tail
           open("cases.html", "w", encoding="utf-8").write(page)
